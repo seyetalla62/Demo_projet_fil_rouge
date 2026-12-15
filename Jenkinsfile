@@ -38,7 +38,7 @@ pipeline {
         stage('Build des images') {
             steps {
                 sh 'docker compose build'
-                sh 'docker image ls --filter "reference=*/fil-rouge-*"'
+                sh 'docker image ls --filter "reference=*/demo-fil-rouge-*"'
             }
         }
 
@@ -87,8 +87,8 @@ pipeline {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
                     sh '''
                         echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
-                        docker push "$DOCKERHUB_USER/fil-rouge-backend:$IMAGE_TAG"
-                        docker push "$DOCKERHUB_USER/fil-rouge-frontend:$IMAGE_TAG"
+                        docker push "$DOCKERHUB_USER/demo-fil-rouge-backend:$IMAGE_TAG"
+                        docker push "$DOCKERHUB_USER/demo-fil-rouge-frontend:$IMAGE_TAG"
                     '''
                 }
             }
@@ -111,7 +111,7 @@ pipeline {
                          body: """Job : ${env.JOB_NAME}
 Build : #${env.BUILD_NUMBER}
 Résultat : SUCCÈS
-Images publiées : ${env.DOCKERHUB_USER}/fil-rouge-backend:${env.BUILD_NUMBER} et ${env.DOCKERHUB_USER}/fil-rouge-frontend:${env.BUILD_NUMBER}
+Images publiées : ${env.DOCKERHUB_USER}/demo-fil-rouge-backend:${env.BUILD_NUMBER} et ${env.DOCKERHUB_USER}/demo-fil-rouge-frontend:${env.BUILD_NUMBER}
 Détails : ${env.BUILD_URL}"""
                 } catch (err) {
                     echo "Notification par email impossible : ${err.message}"

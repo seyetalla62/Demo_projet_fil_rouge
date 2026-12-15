@@ -180,7 +180,7 @@ Aucun secret n'est stocké dans le dépôt. Les valeurs sensibles sont enregistr
 - **Automatiquement** : un `git push` sur la branche `main` déclenche un build (webhook GitHub, voir plus bas).
 - **Manuellement** : dans Jenkins, ouvrir le job `projet_fil_rouge_devops`, puis cliquer sur **Build Now**.
 
-Le pipeline exécute dans l'ordre : Checkout, Préparation de la configuration, Build des images, Deploy, Smoke test, Push sur Docker Hub. Le push n'a lieu que si toutes les étapes précédentes ont réussi. Chaque image est taguée avec le numéro du build Jenkins : `talla04/fil-rouge-backend:<n° du build>` et `talla04/fil-rouge-frontend:<n° du build>`.
+Le pipeline exécute dans l'ordre : Checkout, Préparation de la configuration, Build des images, Deploy, Smoke test, Push sur Docker Hub. Le push n'a lieu que si toutes les étapes précédentes ont réussi. Chaque image est taguée avec le numéro du build Jenkins : `talla04/demo-fil-rouge-backend:<n° du build>` et `talla04/demo-fil-rouge-frontend:<n° du build>`.
 
 Prérequis de la machine Jenkins : Docker avec le plugin Compose, l'utilisateur `jenkins` dans le groupe `docker`, et les ports 3000 et 5000 libres (le pipeline y déploie l'application). Avant un build, aucune pile lancée à la main ne doit tourner sur ces ports.
 
